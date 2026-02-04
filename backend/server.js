@@ -2,6 +2,8 @@ const express = require("express");
 const mongoose = require("mongoose");
 const dotenv = require("dotenv");
 const cors = require("cors");
+const protect = require("./middleware/authMiddleware");
+
 
 dotenv.config();
 const app = express();
@@ -10,9 +12,9 @@ app.use(cors());
 app.use(express.json());
 
 app.use("/api/auth", require("./routes/authRoutes"));
-app.use("/api/jobs", require("./routes/jobRoutes"));
+app.use("/api/jobs", protect, require("./routes/jobRoutes"));
 app.use("/uploads", express.static("uploads"));
-app.use("/api/applications", require("./routes/applicationRoutes"));
+app.use("/api/applications", protect, require("./routes/applicationRoutes"));
 
 
 
