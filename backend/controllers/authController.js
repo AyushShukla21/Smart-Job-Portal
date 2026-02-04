@@ -5,7 +5,14 @@ const jwt = require("jsonwebtoken");
 // REGISTER
 exports.register = async (req, res) => {
   try {
-    const { name, email, password, role } = req.body;
+    const { name, email, password, role } = req.body || {};
+
+if (!name || !email || !password || !role) {
+  return res.status(400).json({
+    error: "All fields (name, email, password, role) are required",
+  });
+}
+
 
     const userExists = await User.findOne({ email });
     if (userExists) {
@@ -30,7 +37,14 @@ exports.register = async (req, res) => {
 // LOGIN
 exports.login = async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const { email, password } = req.body || {};
+
+if (!email || !password) {
+  return res.status(400).json({
+    error: "Email and password are required",
+  });
+}
+
 
     const user = await User.findOne({ email });
     if (!user) {

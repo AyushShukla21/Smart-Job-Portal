@@ -13,9 +13,9 @@ app.use(express.json());
 
 app.use("/api/auth", require("./routes/authRoutes"));
 app.use("/api/jobs", protect, require("./routes/jobRoutes"));
-app.use("/uploads", express.static("uploads"));
-app.use("/api/applications", protect, require("./routes/applicationRoutes"));
 
+app.use("/api/applications", protect, require("./routes/applicationRoutes"));
+app.use("/uploads", express.static("uploads"));
 
 
 app.get("/", (req, res) => {
